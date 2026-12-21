@@ -22,7 +22,7 @@ Most FDM filaments are **hygroscopic**: they absorb moisture from the air. Wet f
 | PETG | 55–65 | 4–8 | 55 °C / 6 h | Moderate |
 | ABS | 60–80 | 4–6 | — | Moderate |
 | ASA | 70–80 | 4–6 | 80 °C / 4 h | Moderate |
-| TPU | 50–60 | 4–8 | 60 °C / 4–6 h | High |
+| TPU | 65–75 | 8–18 | 60 °C / 4–6 h | High |
 | PA / PA-CF | 70–90 | 8–12 | PA11-CF: 90 °C / 6 h | **Very high** |
 | PC / PC blend | 70–90 | 6–8 | PC Blend: 85 °C / 5 h | High |
 | PVA / BVOH (supports) | 45–55 | 8+ | — | **Very high** |
