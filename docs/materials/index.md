@@ -24,7 +24,7 @@ tags:
 | **PLA** | 190–230 | 45–65 | Keep it cool: lid/door open, ideally < ~35 °C | 45–55 / 4–8 | **No** (cooling matters more) | Heat creep and clogs in a hot enclosure, stringing, soft overhangs if under-cooled |
 | **PETG** | 220–260 | 70–90 | Ambient | 55–65 / 4–8 | No | Stringing and blobs, over-sticking to smooth PEI (glue or release agent), wet-filament bubbles |
 | **ABS / ASA** | 240–270 | 90–110 | Warm, ~40–60 °C passive or heated | 60–80 / 4–8 | **Yes** | Warping/lifted corners, layer splitting on tall parts, fumes (styrene) |
-| **TPU** (95A typical) | 210–240 | 30–60 | Ambient | 50–60 / 4–8 | No | Buckling in the extruder, stringing, feeder/AMS incompatibility, slow print speeds required |
+| **TPU** (95A typical) | 210–240 | 30–60 | Ambient | 65–75 / 8–18 | No | Buckling in the extruder, stringing, feeder/AMS incompatibility, slow print speeds required |
 | **PA / PA-CF** | 260–300 | 80–110 | Warm–hot, ~40–60 °C+ | 70–90 / 8–12 | **Yes** | **Very hygroscopic** (dry before *every* print), warping, stringing, abrasive CF wears soft nozzles |
 | **PC** (and PC blends) | 260–300 | 100–120 | Hot, ~50–60 °C+ | 70–90 / 6–8 | **Yes** | Severe warping, layer cracking, adhesion loss without glue/brim |
 

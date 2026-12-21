@@ -43,8 +43,8 @@
       "bed_c": {"min": 30, "max": 60},
       "enclosure": "no",
       "chamber_note": "Ambient. The limit is the extruder, not the chamber.",
-      "dry_c": {"min": 50, "max": 60},
-      "dry_hours": "4–8",
+      "dry_c": {"min": 65, "max": 75},
+      "dry_hours": "8–18",
       "good_for": "Grips, bumpers, and hinges. 95A is a common firm grade.",
       "watch_outs": "Print slowly. Soft grades buckle in the extruder and are often banned from AMS/CFS units. Check the spool.",
       "source_url": "https://help.prusa3d.com/article/flexible-materials_2057"
