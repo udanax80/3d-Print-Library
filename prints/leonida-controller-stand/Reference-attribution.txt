@@ -1,0 +1,12 @@
+Visual reference models only; controllers are excluded from printable files.
+Xbox Wireless Controller by Chistodrako._., CC BY 4.0.
+https://sketchfab.com/3d-models/xbox-inalambric-controller-black-29cc9624894a4f2cae7d2a675044db45
+Source catalog: https://sceneview.github.io/credits.html
+Reoriented and uniformly scaled to 153 mm width.
+PS5 Controller by Taohid Animation, CC BY 4.0.
+https://sketchfab.com/3d-models/ps5-controller-b7bb9c5102a04cb0b1966c6d02bad7d6
+Reoriented and uniformly scaled to 160 mm width.
+Models are visualization references, not certified dimensional CAD.
+License: https://creativecommons.org/licenses/by/4.0/
+
+Full-Stand-Loaded and Full-Stand-Rear-View: generic over-ear headset modeled for visualization only; approximate size and placement, not measured headset fit validation.

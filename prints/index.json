@@ -4,6 +4,15 @@
   "pages_base_url": "https://udanax80.github.io/3d-Print-Library/prints/",
   "prints": [
     {
+      "id": "leonida-controller-stand",
+      "title": "LEONIDA Xbox & PS5 Controller and Headset Stand",
+      "description": "Four-color hanging Xbox/PS5 controller and headset stand. ZIP includes printer projects, pictures and assembly guide.",
+      "added": "2026-12-22",
+      "dir": "leonida-controller-stand",
+      "print_json": "leonida-controller-stand/print.json",
+      "thumbnail": "leonida-controller-stand/images/Full-Stand-Loaded.png"
+    },
+    {
       "id": "jollibee-barrel-man",
       "title": "Jollibee Barrel Man",
       "description": "Jollibee-inspired barrel man at 65% scale, with a wood barrel or a red/yellow stripe barrel.",

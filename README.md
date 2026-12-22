@@ -3,7 +3,7 @@
 Jon's Print Lab: a shared 3D printing reference, built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) and organized by print lifecycle:
 **Choose → Fleet → Materials → Prepare → Fix → Design → Finish → Maintain → Safety → Contribute.**
 
-Written content and the print files in [`prints/`](prints/README.md) are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [LICENSE](LICENSE).
+Written content and original print files, except third-party models with their own licenses shown on each print card, are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [LICENSE](LICENSE).
 
 ## Print files
 

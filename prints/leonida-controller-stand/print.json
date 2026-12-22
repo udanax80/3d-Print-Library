@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "leonida-controller-stand",
+  "title": "LEONIDA Xbox & PS5 Controller and Headset Stand",
+  "description": "Two hanging controller positions for standard Xbox Series X|S and PS5 DualSense controllers, plus a rear headset hanger. Four-color palm trees, sunset, cyan car, full GTA VI badge and LEONIDA base name. Seven plates, printed at 100% and glued together. Both printer projects were digitally sliced; physical fit and load testing are pending. Complete ZIP with both 3MF projects, pictures and simple assembly instructions: https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/leonida-controller-stand/LEONIDA-Print-Files-Pictures-Instructions.zip",
+  "note": "Unofficial fan design. Original stand by jeremy76930; retains the original Standard Digital File License. Third-party models and artwork are not covered by the library CC license. Rendered controllers and generic headset illustrate placement, not physical fit verification.",
+  "added": "2026-12-22",
+  "author": "Jon D; based on the original stand by jeremy76930",
+  "printer": "Bambu X1C / Flashforge Creator 5 Pro",
+  "slicer": "Bambu Studio / Flashforge Flash Studio",
+  "material": {
+    "type": "PLA",
+    "colors": [
+      {
+        "name": "black",
+        "hex": "#111116"
+      },
+      {
+        "name": "cyan",
+        "hex": "#00D8EE"
+      },
+      {
+        "name": "magenta",
+        "hex": "#F20B85"
+      },
+      {
+        "name": "orange",
+        "hex": "#FF7900"
+      }
+    ]
+  },
+  "layer_height_mm": {
+    "all parts": 0.2
+  },
+  "scale_percent": 100,
+  "body_height_mm": 353,
+  "license": "Original Standard Digital File License retained; see Attribution.txt",
+  "files": [
+    {
+      "filename": "LEONIDA-Print-Files-Pictures-Instructions.zip",
+      "description": "Complete ZIP: both printer projects, pictures and assembly instructions",
+      "bytes": 12569704
+    },
+    {
+      "filename": "LEONIDA-Hanging-Bambu-X1C.3mf",
+      "description": "Bambu X1C - seven-plate project",
+      "bytes": 2454920
+    },
+    {
+      "filename": "LEONIDA-Hanging-Creator5Pro.3mf",
+      "description": "Flashforge Creator 5 Pro - seven-plate project",
+      "bytes": 2446545
+    },
+    {
+      "filename": "Quick-Guide.pdf",
+      "description": "Simple printing and assembly guide",
+      "bytes": 1895950
+    },
+    {
+      "filename": "START-HERE.txt",
+      "description": "Printing settings and fit-testing notes",
+      "bytes": 1370
+    },
+    {
+      "filename": "Attribution.txt",
+      "description": "Original designer and license attribution",
+      "bytes": 752
+    },
+    {
+      "filename": "Reference-attribution.txt",
+      "description": "Render reference credits",
+      "bytes": 816
+    }
+  ],
+  "images": [
+    {
+      "filename": "images/Full-Stand-Loaded.png",
+      "alt": "Front reference render with PS5 controller above Xbox controller and headset on rear hanger",
+      "caption": "Front reference render with PS5 controller above Xbox controller and headset on rear hanger; reference render."
+    },
+    {
+      "filename": "images/Full-Stand-Rear-View.png",
+      "alt": "Rear reference render showing headset headband resting on rear hook",
+      "caption": "Rear reference render showing headset headband resting on rear hook; reference render."
+    },
+    {
+      "filename": "images/Preview.png",
+      "alt": "Unloaded LEONIDA stand with palms, cyan car and GTA VI badge",
+      "caption": "Unloaded LEONIDA stand with palms, cyan car and GTA VI badge; reference render."
+    },
+    {
+      "filename": "images/Insignia-detail.png",
+      "alt": "Orange background Rockstar insignia with black R and star",
+      "caption": "Orange background Rockstar insignia with black R and star; reference render."
+    }
+  ]
+}

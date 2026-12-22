@@ -1,0 +1,25 @@
+LEONIDA - XBOX + PS5 HANGING CONTROLLER AND HEADSET STAND
+
+Two matching universal cradles: either standard Xbox Series X|S or PS5 DualSense
+can use either position. Cradles are 58 mm wide; tier spacing is 128 mm.
+Upper support is raised 28 mm relative to the earlier hanging version.
+The original connector and base mating features are retained.
+
+Rockstar insignia: ORANGE background; BLACK R and star.
+Other colors: cyan car and palm fronds, magenta palms/accents, orange sunset.
+The full GTA VI badge and editable LEONIDA base name are retained.
+
+Open the 3MF matching your printer and print all seven plates at 100%.
+PLA: 1 BLACK / 2 CYAN / 3 MAGENTA / 4 ORANGE.
+Keep the supplied orientations. This format uses glue assembly.
+See Quick-Guide.pdf. Optional small cradle sample: Fit Test folder.
+
+To change the name: double-click Customize-Name.cmd, type it, click Update.
+Reopen the regenerated 3MF and slice again. Uses this PC's installed Python
+and modeling packages. Changing the name preserves the controller changes
+and orange-and-black insignia.
+
+Designed for standard controllers. Physical fit/adhesion/load testing is pending.
+35 of the original 37 mesh shapes are unchanged; the two support sections
+were modified for the new width and spacing. Insignia colors were remapped.
+Original stand by jeremy76930; source license retained.

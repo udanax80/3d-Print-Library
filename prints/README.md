@@ -147,3 +147,32 @@ The build also requires every `prints/<id>/print.json` folder to appear in this 
 3. Add an entry at the top of `prints` in `index.json`.
 4. Add both the raw and Pages URL for `print.json`, each project file, and each image to the list in this README.
 5. Run `mkdocs build --strict`. The Recent prints page picks the new card up from the JSON. You do not edit the card by hand.
+
+## LEONIDA Xbox and PS5 hanging stand
+
+Original model by jeremy76930. Its Standard Digital File License is retained; this model is not relicensed under the library license.
+
+- https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/leonida-controller-stand/print.json
+- https://udanax80.github.io/3d-Print-Library/prints/leonida-controller-stand/print.json
+- https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/leonida-controller-stand/LEONIDA-Print-Files-Pictures-Instructions.zip
+- https://udanax80.github.io/3d-Print-Library/prints/leonida-controller-stand/LEONIDA-Print-Files-Pictures-Instructions.zip
+- https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/leonida-controller-stand/LEONIDA-Hanging-Bambu-X1C.3mf
+- https://udanax80.github.io/3d-Print-Library/prints/leonida-controller-stand/LEONIDA-Hanging-Bambu-X1C.3mf
+- https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/leonida-controller-stand/LEONIDA-Hanging-Creator5Pro.3mf
+- https://udanax80.github.io/3d-Print-Library/prints/leonida-controller-stand/LEONIDA-Hanging-Creator5Pro.3mf
+- https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/leonida-controller-stand/Quick-Guide.pdf
+- https://udanax80.github.io/3d-Print-Library/prints/leonida-controller-stand/Quick-Guide.pdf
+- https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/leonida-controller-stand/START-HERE.txt
+- https://udanax80.github.io/3d-Print-Library/prints/leonida-controller-stand/START-HERE.txt
+- https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/leonida-controller-stand/Attribution.txt
+- https://udanax80.github.io/3d-Print-Library/prints/leonida-controller-stand/Attribution.txt
+- https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/leonida-controller-stand/Reference-attribution.txt
+- https://udanax80.github.io/3d-Print-Library/prints/leonida-controller-stand/Reference-attribution.txt
+- https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/leonida-controller-stand/images/Full-Stand-Loaded.png
+- https://udanax80.github.io/3d-Print-Library/prints/leonida-controller-stand/images/Full-Stand-Loaded.png
+- https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/leonida-controller-stand/images/Full-Stand-Rear-View.png
+- https://udanax80.github.io/3d-Print-Library/prints/leonida-controller-stand/images/Full-Stand-Rear-View.png
+- https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/leonida-controller-stand/images/Preview.png
+- https://udanax80.github.io/3d-Print-Library/prints/leonida-controller-stand/images/Preview.png
+- https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/leonida-controller-stand/images/Insignia-detail.png
+- https://udanax80.github.io/3d-Print-Library/prints/leonida-controller-stand/images/Insignia-detail.png
