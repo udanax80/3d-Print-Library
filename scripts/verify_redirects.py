@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from redirect_map import (  # noqa: E402
     FIX_HASH_TARGETS,
+    FIX_UNKNOWN_HASH_TARGET,
     NOT_FOUND_TARGET,
     RAW_DATA_FILES,
     ROUTES,
@@ -109,6 +110,10 @@ def assert_stub(path: Path, target: str, *, require_hash_map: bool = False) -> N
         for anchor, dest in FIX_HASH_TARGETS.items():
             if anchor not in script or dest not in script:
                 fail(f"{path}: hash map missing {anchor} -> {dest}")
+        if FIX_UNKNOWN_HASH_TARGET not in script:
+            fail(f"{path}: unknown-hash fallback {FIX_UNKNOWN_HASH_TARGET} is missing")
+        if "if(!key)" not in script.replace(" ", ""):
+            fail(f"{path}: empty-hash path must keep the print-clinic fallback")
 
 
 def verify_files(site: Path) -> None:
@@ -121,12 +126,15 @@ def verify_files(site: Path) -> None:
     if not (site / ".nojekyll").is_file():
         fail("missing .nojekyll")
     robots = site / "robots.txt"
-    if robots.is_file():
-        text = robots.read_text(encoding="utf-8")
-        if "Disallow: /" in text:
-            fail("robots.txt must not Disallow: /")
-    if (site / "sitemap.xml").exists():
-        fail("published artifact must not include sitemap.xml")
+    if not robots.is_file():
+        fail("missing robots.txt")
+    robots_text = robots.read_text(encoding="utf-8")
+    if "Disallow: /" in robots_text:
+        fail("robots.txt must not Disallow: /")
+    if "Sitemap: https://jonsprintlab.com/sitemap.xml" not in robots_text:
+        fail("robots.txt must point Sitemap: to https://jonsprintlab.com/sitemap.xml")
+    if (site / "sitemap.xml").exists() or (site / "sitemap.xml.gz").exists():
+        fail("published artifact must not include sitemap.xml or sitemap.xml.gz")
 
     html_files = sorted(path.relative_to(site).as_posix() for path in site.rglob("*.html"))
     expected_html = sorted(
@@ -138,11 +146,63 @@ def verify_files(site: Path) -> None:
     for route, target in ROUTES:
         assert_stub(site / stub_relpath(route), target, require_hash_map=(route == "/fix/"))
     assert_stub(site / "404.html", NOT_FOUND_TARGET)
+    verify_preserved_assets(site)
+
+
+def _repo_files(rel_dir: str) -> list[Path]:
+    root = ROOT / rel_dir
+    return sorted(path for path in root.rglob("*") if path.is_file())
+
+
+def verify_preserved_assets(site: Path) -> dict[str, int]:
+    prints_index_json = site / "prints" / "index.json"
+    prints_index_html = site / "prints" / "index.html"
+    if not prints_index_json.is_file():
+        fail("site/prints/index.json is missing")
+    if not prints_index_html.is_file():
+        fail("site/prints/index.html is missing")
+
+    missing: list[str] = []
+    for rel_dir in ("data", "prints"):
+        for src in _repo_files(rel_dir):
+            dest = site / src.relative_to(ROOT)
+            if not dest.is_file():
+                missing.append(dest.relative_to(site).as_posix())
+            elif dest.read_bytes() != src.read_bytes():
+                fail(f"{dest.relative_to(site).as_posix()} does not match repo {src.relative_to(ROOT).as_posix()}")
+    if missing:
+        fail("preserved files missing from site: " + ", ".join(missing))
+
+    data_files = [path for path in (site / "data").rglob("*") if path.is_file()]
+    prints_preserved = [
+        path
+        for path in (site / "prints").rglob("*")
+        if path.is_file() and path.name != "index.html"
+    ]
+    counts = {
+        "data_json": sum(1 for path in data_files if path.suffix == ".json"),
+        "data_total": len(data_files),
+        "prints_json": sum(1 for path in prints_preserved if path.suffix == ".json"),
+        "prints_preserved": len(prints_preserved),
+    }
+    print(f"site/prints/index.json coexists with site/prints/index.html")
+    print(f"JSON files in site/data/: {counts['data_json']}")
+    print(f"Total files in site/data/: {counts['data_total']}")
+    print(f"JSON files in site/prints/: {counts['prints_json']}")
+    print(
+        "Total preserved files in site/prints/: "
+        f"{counts['prints_preserved']} (plus site/prints/index.html)"
+    )
+    return counts
 
 
 def verify_live() -> list[tuple[str, str, int]]:
     rows: list[tuple[str, str, int]] = []
-    targets = [target for _, target in ROUTES] + [NOT_FOUND_TARGET] + list(FIX_HASH_TARGETS.values())
+    targets = (
+        [target for _, target in ROUTES]
+        + [NOT_FOUND_TARGET, FIX_UNKNOWN_HASH_TARGET]
+        + list(FIX_HASH_TARGETS.values())
+    )
     seen: dict[str, str] = {}
     for target in targets:
         url = page_url(target)

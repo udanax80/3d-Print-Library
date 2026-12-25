@@ -1,8 +1,11 @@
+# WARNING: gh-pages hosts the canonical redirect stubs to https://jonsprintlab.com/
+# plus preserved data/ and prints/ assets. This branch MUST NOT be overwritten by
+# `mkdocs gh-deploy`. Publish only through this workflow, and only by manual
+# workflow_dispatch after owner review.
+
 name: Deploy redirect stubs to GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

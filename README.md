@@ -27,6 +27,6 @@ python scripts/build_redirects.py --out site
 python scripts/verify_redirects.py --site site
 ```
 
-The deploy workflow `.github/workflows/deploy.yml` builds that artifact and force-pushes it to `gh-pages` on every push to `main`. Pull requests run `.github/workflows/check.yml`.
+The deploy workflow `.github/workflows/deploy.yml` builds that artifact and force-pushes it to `gh-pages` only when started with `workflow_dispatch`. It does not run on push to `main`. Do not overwrite `gh-pages` with `mkdocs gh-deploy`. Pull requests run `.github/workflows/check.yml`.
 
 The old MkDocs site can still be built locally with `pip install -r requirements.txt` and `mkdocs build --strict`. That output is not what GitHub Pages publishes.

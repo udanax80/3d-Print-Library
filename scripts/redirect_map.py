@@ -45,6 +45,9 @@ ROUTES: list[tuple[str, str]] = [
 
 NOT_FOUND_TARGET = f"{SITE}/"
 
+# Unknown non-empty /fix/#hash values land on the symptom index.
+FIX_UNKNOWN_HASH_TARGET = f"{SITE}/troubleshooting"
+
 # Legacy /fix/#anchor values from the MkDocs troubleshooting page.
 FIX_HASH_TARGETS: dict[str, str] = {
     "bed-adhesion": f"{SITE}/troubleshooting/bed-adhesion",

@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from redirect_map import (  # noqa: E402
     FIX_HASH_TARGETS,
+    FIX_UNKNOWN_HASH_TARGET,
     NOT_FOUND_TARGET,
     ROUTES,
     stub_relpath,
@@ -44,20 +45,33 @@ STYLE = """
 """.strip()
 
 
-def _script(target: str, hash_map: dict[str, str] | None) -> str:
+def _script(
+    target: str,
+    hash_map: dict[str, str] | None,
+    unknown_hash_target: str | None = None,
+) -> str:
     if not hash_map:
         return f"window.location.replace({json.dumps(target)});"
+    unknown = unknown_hash_target or target
     return (
         "(function(){"
-        f"var fallback={json.dumps(target)};"
+        f"var noHash={json.dumps(target)};"
+        f"var unknownHash={json.dumps(unknown)};"
         f"var map={json.dumps(hash_map, sort_keys=True)};"
         "var key=(location.hash||'').replace(/^#/, '').split('?')[0];"
-        "window.location.replace(map[key]||fallback);"
+        "if(!key){window.location.replace(noHash);return;}"
+        "window.location.replace(map[key]||unknownHash);"
         "})();"
     )
 
 
-def render_stub(target: str, *, hash_map: dict[str, str] | None = None, not_found: bool = False) -> str:
+def render_stub(
+    target: str,
+    *,
+    hash_map: dict[str, str] | None = None,
+    unknown_hash_target: str | None = None,
+    not_found: bool = False,
+) -> str:
     safe_target = html.escape(target, quote=True)
     heading = "This page has moved" if not not_found else "This address is no longer a guide"
     detail = (
@@ -77,7 +91,7 @@ def render_stub(target: str, *, hash_map: dict[str, str] | None = None, not_foun
   <style>
     {STYLE}
   </style>
-  <script>{_script(target, hash_map)}</script>
+  <script>{_script(target, hash_map, unknown_hash_target)}</script>
 </head>
 <body>
   <main>
@@ -90,16 +104,34 @@ def render_stub(target: str, *, hash_map: dict[str, str] | None = None, not_foun
 """
 
 
+def _copy_tree(src: Path, dest: Path) -> None:
+    if not src.is_dir():
+        raise SystemExit(f"missing source directory: {src}")
+    shutil.copytree(src, dest)
+
+
 def build(out_dir: Path) -> None:
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True)
 
+    # Preserve dashboard assets so GitHub Pages still serves data/ and prints/.
+    _copy_tree(ROOT / "data", out_dir / "data")
+    _copy_tree(ROOT / "prints", out_dir / "prints")
+
     for route, target in ROUTES:
         path = out_dir / stub_relpath(route)
         path.parent.mkdir(parents=True, exist_ok=True)
         hash_map = FIX_HASH_TARGETS if route == "/fix/" else None
-        path.write_text(render_stub(target, hash_map=hash_map), encoding="utf-8")
+        unknown_hash_target = FIX_UNKNOWN_HASH_TARGET if route == "/fix/" else None
+        path.write_text(
+            render_stub(
+                target,
+                hash_map=hash_map,
+                unknown_hash_target=unknown_hash_target,
+            ),
+            encoding="utf-8",
+        )
 
     (out_dir / "404.html").write_text(
         render_stub(NOT_FOUND_TARGET, not_found=True), encoding="utf-8"
