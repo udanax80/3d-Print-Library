@@ -1,0 +1,9 @@
+Original GTA VI controller and headset stand by jeremy76930.
+User-supplied source: support manette gta Serie P X A.3mf
+Source metadata license: Standard Digital File License. Retained in 3MF projects.
+35 of 37 original mesh shapes are unchanged; two supports widened to 58 mm and upper tier raised 28 mm for 128 mm cradle separation.
+Rockstar insignia recolored to orange background and black R/star.
+Added artwork: striped sunset/skyline insert, cyan car/road relief, customizable base name.
+No new redistribution rights are granted. Original license still applies to posting/sharing.
+Racing Sans One font: SIL Open Font License 1.1; see Editable Files/Source/Font-License.txt.
+Controller reference render credits: Posting/Reference-attribution.txt.
