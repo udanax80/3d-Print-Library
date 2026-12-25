@@ -1,41 +1,32 @@
 # 3d-Print-Library
 
-Jon's Print Lab: a shared 3D printing reference, built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) and organized by print lifecycle:
-**Choose → Fleet → Materials → Prepare → Fix → Design → Finish → Maintain → Safety → Contribute.**
+The public guides now live at **[https://jonsprintlab.com/](https://jonsprintlab.com/)**.
+
+This repository still holds the machine-readable catalogs and print files. Dashboards and the live site fetch those files from git `main` on `raw.githubusercontent.com`. Do not rename or remove files under [`data/`](data/) or [`prints/`](prints/).
+
+`https://udanax80.github.io/3d-Print-Library/` is being retired as a duplicate of the live site. After the redirect-stub change is merged, GitHub Pages will publish lightweight HTML stubs that send visitors to the matching page on [jonsprintlab.com](https://jonsprintlab.com/). The MkDocs sources under `docs/` stay in git for history; they are no longer the published website.
 
 Written content and original print files, except third-party models with their own licenses shown on each print card, are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [LICENSE](LICENSE).
 
-## Print files
+## Data files for dashboards
 
-Ready-to-print projects live in [`prints/`](prints/README.md), one folder per print, starting with `prints/jollibee-barrel-man/`. The site shows them on **Recent prints**. A dashboard can fetch [`prints/index.json`](prints/index.json).
+Fetch these from git, not from GitHub Pages:
 
-Each file is committed in git (these `.3mf` projects are about 3 MB, under GitHub's limits) and copied into the GitHub Pages site on deploy:
+- Catalog: [`data/index.json`](https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/data/index.json)
+- Printers: [`data/printers.json`](https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/data/printers.json)
+- Glossary: [`data/glossary.json`](https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/data/glossary.json)
+- Materials: [`data/materials.json`](https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/data/materials.json)
+- Troubleshooting: [`data/troubleshooting.json`](https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/data/troubleshooting.json)
 
-- Raw, branch `main`: `https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/`
-- Pages, after deploy: `https://udanax80.github.io/3d-Print-Library/prints/`
+Print projects live in [`prints/`](prints/README.md). Start at [`prints/index.json`](https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/index.json). The public gallery is [https://jonsprintlab.com/prints](https://jonsprintlab.com/prints).
 
-The exact URL for every file, and the `print.json` schema, are in [`prints/README.md`](prints/README.md).
+## Build the redirect stubs
 
-Structured catalogs for dashboards live in [`data/`](data/README.md). Fetch [`data/index.json`](https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/data/index.json) from git `main`. The same files are copied into the GitHub Pages site at `https://udanax80.github.io/3d-Print-Library/data/`.
-
-## Run locally
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-mkdocs serve   # http://127.0.0.1:8000
-mkdocs build --strict   # outputs ./site
+python scripts/build_redirects.py --out site
+python scripts/verify_redirects.py --site site
 ```
 
-## Publish on GitHub Pages
-1. `mkdocs.yml` is set for this repo: `site_url` `https://udanax80.github.io/3d-Print-Library/`, `repo_url` `https://github.com/udanax80/3d-Print-Library`, `repo_name` `udanax80/3d-Print-Library`, and `edit_uri` `edit/main/docs/`.
-2. The workflow `.github/workflows/deploy.yml` builds the site and pushes it to the `gh-pages` branch on every push to `main` (`mkdocs gh-deploy --force`). It needs `permissions: contents: write`.
-3. After the workflow runs, set **Settings → Pages → Source: Deploy from a branch → `gh-pages` / root**.
-4. PRs are build-checked by `.github/workflows/check.yml`.
+The deploy workflow `.github/workflows/deploy.yml` builds that artifact and force-pushes it to `gh-pages` only when started with `workflow_dispatch`. It does not run on push to `main`. Do not overwrite `gh-pages` with `mkdocs gh-deploy`. Pull requests run `.github/workflows/check.yml`.
 
-## Before going public
-- [ ] Get permission from AD3D (@ad3duae) for the summarized guides, or rewrite from primary sources (see `docs/contribute/credits.md`)
-- [ ] Verify the "AMS Pro" naming (likely AMS 2 Pro) and the open questions on the Fleet page
-- [x] Content license is [CC BY-NC-SA 4.0](LICENSE)
-- [ ] Replace placeholder failure images in `docs/assets/img/` with real photos
-
-See `docs/contribute/index.md` for how friends can contribute.
+The old MkDocs site can still be built locally with `pip install -r requirements.txt` and `mkdocs build --strict`. That output is not what GitHub Pages publishes.
