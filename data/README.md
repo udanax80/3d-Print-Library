@@ -2,6 +2,8 @@
 
 These JSON files are the structured copy of the beginner reference. Jon's dashboards should fetch them from git, not scrape the HTML.
 
+The public guides now live at [https://jonsprintlab.com/](https://jonsprintlab.com/). Fetch these catalogs from the raw `main` URLs below. After GitHub Pages switches to redirect stubs, the old `udanax80.github.io/3d-Print-Library/data/` copies will no longer be published.
+
 License: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 ## URLs

@@ -1,6 +1,8 @@
 # Print files
 
-Ready-to-print projects live here, one folder per print. The site gallery is the **Recent prints** page. An external dashboard should start at [`index.json`](index.json), then open each print's `print.json`.
+Ready-to-print projects live here, one folder per print. The public gallery is [https://jonsprintlab.com/prints](https://jonsprintlab.com/prints). An external dashboard should start at [`index.json`](https://raw.githubusercontent.com/udanax80/3d-Print-Library/main/prints/index.json), then open each print's `print.json`.
+
+Fetch print files from the raw `main` URLs. After GitHub Pages switches to redirect stubs, the old `udanax80.github.io/3d-Print-Library/prints/` copies will no longer be published.
 
 Written notes on the site and these project files are [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) unless a print's `print.json` names a different license. Credit Jon D, keep the use non-commercial, and share adaptations under the same license.
 
